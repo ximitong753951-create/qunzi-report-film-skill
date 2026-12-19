@@ -1,4 +1,4 @@
-# annual-report-film-skill
+# qunzi-report-film-skill
 
 <p align="center">
   <strong>通用政企 / 国央企 / 产业园区 / 企业年终汇报片全流程交互式 Agent Skill</strong>
@@ -94,12 +94,12 @@ flowchart LR
 
 ### 1. 安装到 `dsh`（DeepSeek Harness）
 ```bash
-git clone https://github.com/ximitong753951-create/annual-report-film-skill.git ~/.dsh/skills/annual-report-film
+git clone https://github.com/ximitong753951-create/qunzi-report-film-skill.git ~/.dsh/skills/annual-report-film
 ```
 
 ### 2. 安装到通用 Agent Skills 目录（Antigravity / Claude Code / Codex 等）
 ```bash
-git clone https://github.com/ximitong753951-create/annual-report-film-skill.git ~/.agents/skills/annual-report-film
+git clone https://github.com/ximitong753951-create/qunzi-report-film-skill.git ~/.agents/skills/annual-report-film
 ```
 
 ### 3. 前置环境建议
@@ -125,7 +125,7 @@ Agent 会立刻按 **阶段 0（问汇报对象 + 已有配音稿 / 仅原始材
 ## 六、仓库目录结构
 
 ```text
-annual-report-film-skill/
+qunzi-report-film-skill/
 ├── SKILL.md                                # Skill 主入口（交互式六阶段总纲）
 ├── README.md                               # 项目说明、图文与视频案例参考
 ├── LICENSE                                 # MIT 开源协议
