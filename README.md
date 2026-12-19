@@ -41,6 +41,8 @@
 | <img src="docs/showcase/still_05_true3d_ip.jpg" alt="Floating 3D Assets" width="440" /> | <img src="docs/showcase/still_06_glory_kpi.jpg" alt="Glory Hall KPIs" width="440" /> |
 | **3D 金属授牌 + 4 张仿真网络/电视新闻截图（S22）** | **跨省域五地市发光全息沙盘（S24）** |
 | <img src="docs/showcase/still_07_news_plaques.jpg" alt="3D Plaques and Mock News Screenshots" width="440" /> | <img src="docs/showcase/still_08_sandtable.jpg" alt="5-City Sandtable" width="440" /> |
+| **四阶运营闭环回流图 + 定制 3D 图标（S10）** | **四维能力向心汇聚架构图（S19）** |
+| <img src="docs/showcase/still_09_ops_loop.jpg" alt="4-Stage Closed-Loop Ops Diagram" width="440" /> | <img src="docs/showcase/still_10_service_converge.jpg" alt="4-Pillar Converging Service Architecture" width="440" /> |
 
 ### 4. 全片 25 宫格高清视觉总览
 
@@ -82,6 +84,9 @@ flowchart LR
    - [`scripts/align_subs_acoustic.py`](scripts/align_subs_acoustic.py) 直接扫描 WAV 真实静音谷（`< -36 dB`）对齐句内字幕切点，消除纯按字数均分造成的 0.3–0.8s 漂移；
    - [`scripts/render_chunks.py`](scripts/render_chunks.py) 以 `<=250` 帧分块 + `--concurrency=4` 稳定渲染防内存溢出；
    - [`scripts/mix_broadcast.py`](scripts/mix_broadcast.py) 对 BGM 做 `320Hz–3.4kHz` 人声中频动态避让，输出 `I ≈ -15 LUFS`、`LRA ≥ 5.0 LU`、`TP ≤ -1.0 dBTP`、`0` 黑闪成片，并自动生成 25 宫格质检图。
+7. **关系图谱优先于纯文字罗列 + 定制 3×3 生图切图图标体系**：
+   - 凡文案存在因果制约、闭环回流、向心汇聚、问题→破局映射等逻辑关系，一律绘制带方向箭头与流动光脉的 SVG 关系图谱（拒绝干瘪 1-2-3 文字列表）；
+   - 配套 [`scripts/crop_icon_sheet.py`](scripts/crop_icon_sheet.py) 将批量生成的黑底 3×3 奢华 3D 浮雕图标精灵图自动居中裁切并平滑去黑底透明化，嵌在图谱节点强化大屏视觉记忆。
 
 ---
 
@@ -135,6 +140,7 @@ annual-report-film-skill/
 ├── scripts/
 │   ├── align_subs_acoustic.py              # 声学静音谷字幕对齐脚本
 │   ├── audit_remotion.py                   # >=22px 字号、nowrap 与静态资源自动化门禁
+│   ├── crop_icon_sheet.py                  # 黑底 3×3 定制 3D 图标自动居中裁切去底脚本
 │   ├── render_chunks.py                    # <=250 帧 --concurrency=4 防崩溃分块渲染器
 │   └── mix_broadcast.py                    # 320Hz–3.4kHz 动态 EQ 广播混音 + ebur128 + 25 宫格
 ├── examples/
