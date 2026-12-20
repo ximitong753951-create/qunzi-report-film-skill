@@ -52,6 +52,11 @@ def find_valleys(seg: np.ndarray, sr: int, db_thresh: float = -36.0, min_ms: int
     return valleys
 
 
+def clean_subtitle_text(text: str) -> str:
+    """Strip trailing Word-style sentence punctuation (，。、；,;) while preserving ?!%+/quotes."""
+    return re.sub(r"[，。、；,;]+$", "", text.strip())
+
+
 def fmt_srt_time(t: float) -> str:
     ms = int(round(t * 1000))
     hh = ms // 3600000
@@ -67,6 +72,7 @@ def main():
     ap.add_argument("--subs", required=True)
     ap.add_argument("--srt-out", required=True)
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--keep-trailing-punct", action="store_true", help="Do not strip trailing ，。、；,; from subtitles")
     args = ap.parse_args()
 
     with open(args.timeline, "r", encoding="utf-8") as f:
@@ -111,6 +117,11 @@ def main():
                 sub["end_sec"] = bounds[k + 1]
                 sub["start_frame"] = int(round(bounds[k] * args.fps))
                 sub["end_frame"] = int(round(bounds[k + 1] * args.fps))
+
+    if not args.keep_trailing_punct:
+        for sub in subs:
+            if "text" in sub and isinstance(sub["text"], str):
+                sub["text"] = clean_subtitle_text(sub["text"])
 
     with open(args.subs, "w", encoding="utf-8") as f:
         json.dump(subs, f, ensure_ascii=False, indent=2)

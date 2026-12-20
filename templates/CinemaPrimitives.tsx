@@ -175,9 +175,11 @@ export const GoldText: React.FC<{ children: React.ReactNode; style?: React.CSSPr
 );
 
 /**
- * Zero-0%-bug & Zero-jitter KPI counter:
+ * Zero-0%-bug, Zero-jitter & Zero-lag KPI counter (v1.1):
  * - Starts at 72% of target (NEVER renders 0万 / 0% on frame 0!)
  * - Strict whiteSpace:"nowrap" + flexShrink:0 + tabular-nums (NEVER line-wraps/jitters!)
+ * - Duration clamped to <= 22 frames (default 16f) so numbers ALWAYS lock on final target
+ *   BEFORE the narrator finishes speaking the figure (prevents half-rolled mismatch like 489/500TB).
  */
 export const HeroCounter: React.FC<{
   target: number;
@@ -197,13 +199,14 @@ export const HeroCounter: React.FC<{
   suffix = "",
   comma = true,
   startFrame = 0,
-  duration = 18,
+  duration = 16,
   fontSize = 96,
   colorMode = "gold",
   sheen = true,
 }) => {
   const frame = useCurrentFrame();
-  const t = interpolate(frame, [startFrame, startFrame + duration], [0, 1], {
+  const safeDuration = Math.max(8, Math.min(22, duration));
+  const t = interpolate(frame, [startFrame, startFrame + safeDuration], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
@@ -218,12 +221,12 @@ export const HeroCounter: React.FC<{
 
   const sheenProg = interpolate(
     frame,
-    [startFrame + duration - 4, startFrame + duration + 10],
+    [startFrame + safeDuration - 4, startFrame + safeDuration + 10],
     [-40, 140],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
   const sheenActive =
-    sheen && frame >= startFrame + duration - 4 && frame <= startFrame + duration + 10;
+    sheen && frame >= startFrame + safeDuration - 4 && frame <= startFrame + safeDuration + 10;
 
   const textStyle: React.CSSProperties =
     colorMode === "gold"
